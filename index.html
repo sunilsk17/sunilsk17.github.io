@@ -22,9 +22,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2026-12-09">
 </head>
 <body>
+<button type="button" class="theme-toggle corner" title="Switch to dark mode" aria-label="Switch to dark mode" hidden>
+        <span class="i-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></span>
+        <span class="i-sun" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
+      </button>
 <div class="shell">
 
   <aside class="rail" aria-label="Sections">
@@ -43,10 +47,9 @@
       </nav>
     </div>
     <div class="rail-bottom">
-      <button type="button" class="theme-toggle" aria-label="Switch to dark mode" hidden>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        <span class="tl">Dark mode</span>
+      <button type="button" class="theme-toggle in-bar" title="Switch to dark mode" aria-label="Switch to dark mode" hidden>
+        <span class="i-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></span>
+        <span class="i-sun" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
       </button>
       <p class="rail-foot">Chennai, India<br><a href="mailto:sunilkumarssk.2021@gmail.com">Say hello</a></p>
     </div>
@@ -401,24 +404,30 @@
 
   // Light/dark switch: starts from the system setting, remembers an explicit choice
   const root = document.documentElement;
-  const toggle = document.querySelector('.theme-toggle');
+  const toggles = document.querySelectorAll('.theme-toggle');
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   const currentTheme = () => root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
-  const syncToggle = () => {
+  const syncToggles = () => {
     const dark = currentTheme() === 'dark';
-    toggle.dataset.next = dark ? 'light' : 'dark';
-    toggle.querySelector('.tl').textContent = dark ? 'Light mode' : 'Dark mode';
-    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    toggles.forEach(t => {
+      t.querySelector('.i-moon').hidden = dark;
+      t.querySelector('.i-sun').hidden = !dark;
+      t.setAttribute('aria-label', label);
+      t.title = label;
+    });
   };
-  toggle.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncToggle();
+  toggles.forEach(t => {
+    t.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncToggles();
+    });
+    t.hidden = false;
   });
-  systemDark.addEventListener('change', syncToggle);
-  syncToggle();
-  toggle.hidden = false;
+  systemDark.addEventListener('change', syncToggles);
+  syncToggles();
 
   // Highlight the section currently in view in the rail
   const links = [...document.querySelectorAll('.rail nav a')];
