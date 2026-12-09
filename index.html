@@ -13,6 +13,12 @@
   <meta property="og:image" content="https://sunilsk17.github.io/photo.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e5a52'/%3E%3Cpolyline points='5,23 12,14 16,18 21,9 27,23' fill='none' stroke='%23fbfaf6' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
   <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -36,7 +42,14 @@
         <a href="#outside"><span class="n">09</span>Away from work</a>
       </nav>
     </div>
-    <p class="rail-foot">Chennai, India<br><a href="mailto:sunilkumarssk.2021@gmail.com">Say hello</a></p>
+    <div class="rail-bottom">
+      <button type="button" class="theme-toggle" aria-label="Switch to dark mode" hidden>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <span class="tl">Dark mode</span>
+      </button>
+      <p class="rail-foot">Chennai, India<br><a href="mailto:sunilkumarssk.2021@gmail.com">Say hello</a></p>
+    </div>
   </aside>
 
 <main class="page">
@@ -385,6 +398,27 @@
     img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
   box.addEventListener('click', () => box.close());
+
+  // Light/dark switch: starts from the system setting, remembers an explicit choice
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const currentTheme = () => root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
+  const syncToggle = () => {
+    const dark = currentTheme() === 'dark';
+    toggle.dataset.next = dark ? 'light' : 'dark';
+    toggle.querySelector('.tl').textContent = dark ? 'Light mode' : 'Dark mode';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  toggle.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncToggle();
+  });
+  systemDark.addEventListener('change', syncToggle);
+  syncToggle();
+  toggle.hidden = false;
 
   // Highlight the section currently in view in the rail
   const links = [...document.querySelectorAll('.rail nav a')];
