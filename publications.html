@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications — Sunil Kumar Sivalingam</title>
+  <meta name="description" content="Selected publications of Sunil Kumar Sivalingam (Sunil Kumar S) on hallucination detection, continual learning on small models and streaming algorithms.">
+  <meta name="author" content="Sunil Kumar Sivalingam">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Sunil Kumar Sivalingam">
+  <meta property="og:description" content="Research on reliable and efficient AI systems: hallucination detection, edge learning and streaming algorithms.">
+  <meta property="og:url" content="https://sunilsk17.github.io/publications.html">
+  <meta property="og:image" content="https://sunilsk17.github.io/photo.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e5a52'/%3E%3Cpolyline points='5,23 12,14 16,18 21,9 27,23' fill='none' stroke='%23fbfaf6' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2026-12-10">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Sunil Kumar Sivalingam, home">
+      <svg class="ridge-mark" viewBox="0 0 44 16" aria-hidden="true"><polyline points="1,15 11,6 17,10 26,2 35,9 43,15"/></svg>
+      <span>Sunil Kumar Sivalingam</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="./">About</a>
+      <a href="publications.html" aria-current="page"><span class="long">Publications</span><span class="short">Papers</span></a>
+      <a href="experience.html">Experience</a>
+      <a href="life.html">Life</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+    <button type="button" class="theme-toggle" title="Switch to dark mode" aria-label="Switch to dark mode" hidden>
+      <span class="i-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></span>
+      <span class="i-sun" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section id="publications" class="row">
+    <h1 class="label">Selected publications</h1>
+    <div class="aside">
+      <span class="k">In numbers</span>
+      <div class="stat"><span class="big">8</span>selected papers, 7 as first author</div>
+      <div class="stat"><span class="big">5</span>published or accepted, 3 under review</div>
+      <div class="stat"><span class="big">6</span>with public code</div>
+    </div>
+
+    <p class="pubgroup">Featured</p>
+    <ul class="pubs">
+      <li class="keep-open">
+        <span class="title">LatentTokenGuard: Position-Controlled Evaluation of Training-Free Object Hallucination Detection in Vision-Language Models</span>
+        <span class="authors"><strong>Sunil Kumar S</strong></span>
+        <span class="venue">Manuscript, 2026. An earlier version is under review at <em>SN Computer Science</em>.</span>
+        <span class="tldr">Caption position alone predicts hallucination; once it is controlled, a training-free hidden-state score is the strongest single training-free detector on three VLMs.</span>
+        <span class="plinks"><a href="https://github.com/sunilsk17/LatentTokenGuard">code</a><a href="https://github.com/sunilsk17/LatentTokenGuard/releases/tag/caption-runs-v1">data</a></span>
+      </li>
+    </ul>
+
+    <p class="pubgroup">Conference and journal papers</p>
+    <ul class="pubs">
+      <li>
+        <span class="title">Catastrophic Rigidity in Capacity-Constrained Edge Continual Learning with Annealed EWC</span>
+        <span class="authors"><strong>Sunil Kumar S</strong>, Matan P</span>
+        <span class="venue"><em>ACS/IEEE International Conference on Computer Systems and Applications (AICCSA)</em>, University of Sharjah, UAE, 2026<span class="status">accepted</span></span>
+        <span class="tldr">On sub-megabyte edge models, accuracy under EWC falls steadily as its regularization grows. Decaying it over tasks cuts that growth from O(T) to O(log T) and improves MobileNetV3-Small by 8.4% accuracy with 43.2% less forgetting, without replay.</span>
+        <span class="plinks"><a href="https://github.com/sunilsk17/annealed-ewc-edge-cl">code</a></span>
+      </li>
+      <li>
+        <a class="title" href="https://doi.org/10.1177/1088467X261485688">Stream-Order Sensitivity in Distinct Element Estimation: HyperLogLog and the Shielding Effect</a>
+        <span class="authors"><strong>Sunil Kumar S</strong>, T. Sree Sharmila</span>
+        <span class="venue"><em>Intelligent Data Analysis</em>, 2026</span>
+        <span class="tldr">Clustered duplicates slow HyperLogLog's convergence without changing its final estimate: on the Enron corpus it needs 53.8% more data to reach 5% error.</span>
+        <span class="plinks"><a href="https://doi.org/10.1177/1088467X261485688">paper</a><a href="https://github.com/sunilsk17/Stream-Order-Sensitivity-in-Distinct-Element-Estimation">code</a></span>
+      </li>
+      <li>
+        <a class="title" href="https://doi.org/10.1109/iccvbic71195.2026.11688312">Beyond Uniformity in Combinatorial Streams: Sparsity-Adaptive and Adversarially Robust Oracles for MAX-CUT Approximation</a>
+        <span class="authors"><strong>Sunil Kumar S</strong>, Matan P, Krithikha Sanju S, M. Gokuldhev, Daphne S., S. Samson Geoffrey</span>
+        <span class="venue"><em>International Conference on Computational Vision and Bio Inspired Computing (ICCVBIC)</em>, 2026</span>
+        <span class="tldr">Streaming MAX-CUT algorithms that use learned predictions but fall back when those predictions look unreliable; tested on Enron mail and Ottawa road graphs.</span>
+        <span class="plinks"><a href="https://doi.org/10.1109/iccvbic71195.2026.11688312">paper</a><a href="https://github.com/sunilsk17/Learning-Augmented-MAXCUT-Streaming">code</a></span>
+      </li>
+      <li>
+        <a class="title" href="https://doi.org/10.1109/iccnct68477.2026.11590409">Hardware-Aware Spectral Sparsification for Efficient GNN Training under Memory Constraints</a>
+        <span class="authors"><strong>Sunil Kumar S</strong>, P. Mohamed Fathimal, Poonkodi M</span>
+        <span class="venue"><em>International Conference on Computer Networks and Inventive Communication Technologies (ICCNCT)</em>, 2026</span>
+        <span class="tldr">Deterministic spectral edge pruning, written in Apple MLX, stays within 2–3 points of the full graph at 30% sparsity on Cora and Citeseer, with lower variance than DropEdge.</span>
+        <span class="plinks"><a href="https://doi.org/10.1109/iccnct68477.2026.11590409">paper</a><a href="https://github.com/sunilsk17/mlx-spectral-gnn">code</a></span>
+      </li>
+      <li>
+        <a class="title" href="https://doi.org/10.1109/iccds64403.2025.11209591">TEV-STT: Text-Guided Expressive Video Generation from Facial Images via Spatio-Temporal Transformer</a>
+        <span class="authors">Nikhil Prasanna A, Parthiban R, <strong>Sunil Kumar S</strong>, S. Chitrakala</span>
+        <span class="venue"><em>International Conference on Computing and Data Science (ICCDS)</em>, 2025</span>
+        <span class="tldr">My final-year undergraduate project: a spatio-temporal transformer that turns a text prompt and a single portrait into expressive talking-face video, ahead of Micromotions and FaceCLIP on FVD, AKD and CLIP score.</span>
+        <span class="plinks"><a href="https://doi.org/10.1109/iccds64403.2025.11209591">paper</a></span>
+      </li>
+    </ul>
+
+    <p class="pubgroup">Under review</p>
+    <ul class="pubs">
+      <li>
+        <span class="title">BeHaLLM: Benchmarking Hallucinations in Large Language Models — Metrics, Datasets, and Evaluation Frameworks</span>
+        <span class="authors"><strong>Sunil Kumar S</strong>, M. S. Karthika Devi, Vishva Pranav V</span>
+        <span class="venue"><em>ICT Express</em><span class="status">under review</span></span>
+        <span class="tldr">A survey of how hallucination in LLMs is measured: the metrics, the datasets, and the evaluation frameworks built on them.</span>
+      </li>
+      <li>
+        <span class="title">GreenSketch: Energy-Aware Order-Robust Cardinality Estimation for Sustainable Edge Analytics</span>
+        <span class="authors"><strong>Sunil Kumar S</strong>, P. Mohamed Fathimal</span>
+        <span class="venue"><em>Journal of Engineering Research</em><span class="status">under review</span></span>
+        <span class="tldr">Energy-aware HyperLogLog variants for edge streams: 18.6% less energy on Wikipedia pageviews at under 1% accuracy loss.</span>
+        <span class="plinks"><a href="https://github.com/sunilsk17/GreenSketch">code</a></span>
+      </li>
+    </ul>
+    <p class="note">A complete list is on <a href="https://scholar.google.com/citations?user=nttuj54AAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  </section>
+
+  <footer>Last updated December 2026.</footer>
+</main>
+
+<script>
+  // Publication summaries start folded behind a small toggle (visible without JS)
+  document.querySelectorAll('.pubs li:not(.keep-open)').forEach(li => {
+    const t = li.querySelector('.tldr');
+    if (!t) return;
+    let links = li.querySelector('.plinks');
+    if (!links) { links = document.createElement('span'); links.className = 'plinks'; li.appendChild(links); }
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'fold'; b.textContent = 'summary';
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => {
+      t.hidden = !t.hidden;
+      b.setAttribute('aria-expanded', String(!t.hidden));
+      b.textContent = t.hidden ? 'summary' : 'hide summary';
+    });
+    links.appendChild(b);
+    links.after(t);
+    t.hidden = true;
+  });
+
+  // Light/dark switch: starts from the system setting, remembers an explicit choice
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll('.theme-toggle');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const currentTheme = () => root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
+  const syncToggles = () => {
+    const dark = currentTheme() === 'dark';
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    toggles.forEach(t => {
+      t.querySelector('.i-moon').hidden = dark;
+      t.querySelector('.i-sun').hidden = !dark;
+      t.setAttribute('aria-label', label);
+      t.title = label;
+    });
+  };
+  toggles.forEach(t => {
+    t.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncToggles();
+    });
+    t.hidden = false;
+  });
+  systemDark.addEventListener('change', syncToggles);
+  syncToggles();
+</script>
+</body>
+</html>
